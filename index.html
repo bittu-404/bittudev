@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apexza Institute & Ajit Jha | Purnea's No.1 Computer Institute</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* Base Variables */
+        :root {
+            --primary-color: #007BFF; /* A vibrant blue for accents */
+            --secondary-color: #1a253c; /* Dark blue for headings and strong text */
+            --text-color: #4a4a4a; /* General text color */
+            --light-gray: #f8f9fa; /* Light background for sections */
+            --medium-gray: #e9ecef; /* Slightly darker gray for borders/dividers */
+            --white-color: #ffffff;
+            --dark-bg: #0f172a; /* Dark background for hero/footer */
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --border-radius: 8px;
+        }
+
+        /* Global Resets & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: var(--white-color);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 3.8rem; }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 2.2rem; }
+        h4 { font-size: 1.8rem; }
+        p { margin-bottom: 15px; }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--dark-bg);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        section:nth-of-type(even) {
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 70px;
+            position: relative;
+            color: var(--secondary-color);
+            text-transform: capitalize;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 14px 30px;
+            border-radius: 50px; /* Pill shape */
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px var(--shadow-light);
+        }
+
+        .btn:hover {
+            background: var(--white-color);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white-color);
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: center; /* Center the content */
+            align-items: center;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: background 0.3s ease;
+            min-height: 70px;
+        }
+
+        .navbar.scrolled {
+            background: var(--white-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%; /* Take full width of container */
+        }
+
+        .navbar .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar .logo img {
+            height: 40px; /* Adjust logo size */
+            margin-right: 10px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0; /* Reset margin */
+            padding: 0; /* Reset padding */
+        }
+
+        .navbar .nav-links li {
+            margin-left: 35px;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover::after,
+        .navbar .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .navbar .nav-links a:hover,
+        .navbar .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        /* Hamburger for Mobile */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 30px;
+            height: 20px;
+            position: relative;
+        }
+
+        .hamburger .bar {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+            position: absolute;
+            left: 0;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .hamburger .bar:nth-child(1) { top: 0; }
+        .hamburger .bar:nth-child(2) { top: 8.5px; }
+        .hamburger .bar:nth-child(3) { top: 17px; }
+
+        .hamburger.active .bar:nth-child(2) { opacity: 0; }
+        .hamburger.active .bar:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+        .hamburger.active .bar:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            min-height: 600px; /* Minimum height for smaller screens */
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://apexza.org/assets/img/hero-bg.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white-color);
+            padding-top: 70px; /* Account for fixed navbar */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            color: var(--white-color);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.35rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* About Ajit Jha Section */
+        #about-ajit {
+            padding-top: 120px; /* More space from navbar */
+        }
+        .about-ajit-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: flex-start; /* Align top */
+        }
+        .ajit-image-wrapper {
+            text-align: center;
+            position: relative;
+            padding: 10px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            background: var(--white-color);
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+        .ajit-image-wrapper img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: var(--border-radius);
+            height: auto;
+            object-fit: cover;
+        }
+        .ajit-info h3 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .ajit-info .tagline {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .ajit-info .bio {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .timeline {
+            list-style: none;
+            position: relative;
+            padding-left: 20px; /* Space for the timeline line */
+            margin-bottom: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px; /* Thicker line */
+            background: var(--medium-gray);
+            border-radius: 2px;
+        }
+        .timeline-item {
+            margin-bottom: 35px;
+            padding-left: 30px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px; /* Position the dot over the line */
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--white-color);
+            border: 5px solid var(--primary-color);
+            z-index: 1; /* Bring dot to front */
+        }
+        .timeline-item .year {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .timeline-item h4 {
+            margin: 0 0 8px 0;
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+        }
+        .timeline-item p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            color: var(--text-color);
+        }
+
+        /* Core Expertise Section */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .expertise-item {
+            background: var(--white-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+        .expertise-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 25px var(--shadow-medium);
+        }
+        .expertise-item i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+        .expertise-item h4 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 0;
+        }
+        
+        /* About Apexza Section */
+        #about-apexza {
+            background: var(--light-gray);
+        }
+        .about-apexza-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            align-items: center;
+        }
+        .apexza-info h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        .apexza-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        /* Stats Counter */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .stat-item {
+            background: var(--white-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+        .stat-item:hover {
+            transform: translateY(-8px);
+        }
+        .stat-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .stat-item .counter {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+        .stat-item p {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        .apexza-image {
+            position: relative;
+            padding: 10px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            background: var(--white-color);
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+        .apexza-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            height: auto;
+            object-fit: cover;
+        }
+        
+        /* Courses Section */
+        #courses {
+            background: var(--white-color);
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+        .course-card {
+            background: var(--white-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 12px 30px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--medium-gray);
+        }
+        .course-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 18px 45px var(--shadow-medium);
+        }
+        .course-card-header {
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 30px 20px;
+            position: relative;
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        .course-card-header .course-icon {
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            display: block;
+            line-height: 1; /* Adjust line height for icon */
+        }
+        .course-card-header h3 {
+            color: var(--white-color);
+            margin-bottom: 0;
+            font-size: 1.8rem;
+        }
+        .course-card-content {
+            padding: 30px;
+            flex-grow: 1; /* Allow content to grow */
+        }
+        .course-card-content p {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+        .course-card-content ul {
+            margin-top: 20px;
+            padding-left: 0;
+        }
+        .course-card-content ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            color: var(--secondary-color);
+        }
+        .course-card-content ul li i {
+            color: var(--primary-color);
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        .course-card .btn {
+            margin: 0 auto 30px; /* Center button and add space */
+            display: block;
+            width: fit-content;
+        }
+
+
+        /* Why Choose Us Section */
+        #why-choose-us {
+            background: var(--light-gray);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .feature-item {
+            background: var(--white-color);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 8px 25px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-out;
+        }
+        .feature-item:hover::before {
+            transform: translateX(0);
+        }
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-medium);
+        }
+        .feature-item .icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--white-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            margin: 0 auto 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: background 0.3s ease;
+        }
+        .feature-item:hover .icon {
+            background: var(--secondary-color);
+        }
+        .feature-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        .feature-item p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* Gallery Section */
+        #gallery {
+            background: var(--white-color);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px var(--shadow-light);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px; /* Fixed height for consistency */
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 123, 255, 0.3); /* Primary color overlay */
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+        .gallery-item .overlay-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: var(--white-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            z-index: 2; /* Bring text to front */
+        }
+        .gallery-item:hover .overlay-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* Testimonials Section */
+        #testimonials {
+            background: var(--light-gray);
+        }
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: var(--white-color);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            text-align: center;
+            position: relative;
+            border-top: 5px solid var(--primary-color);
+        }
+        .testimonial-card .quote-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        .testimonial-card .student-info img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+        .testimonial-card .student-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+        .testimonial-card .student-info span {
+            display: block;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+
+        /* Contact Section */
+        #contact {
+            background: var(--dark-bg);
+            color: var(--white-color);
+            padding-bottom: 50px; /* Adjust padding for map */
+        }
+        #contact .section-title {
+            color: var(--white-color);
+        }
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            align-items: flex-start;
+        }
+        .contact-info-block {
+            padding-right: 20px;
+        }
+        .contact-info-block h3 {
+            color: var(--white-color);
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start; /* Align text to start */
+            margin-bottom: 30px;
+        }
+        .contact-info-item i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            width: 60px; /* Fixed width for icon */
+            flex-shrink: 0; /* Prevent icon from shrinking */
+            margin-top: 5px;
+        }
+        .contact-info-item div {
+            flex-grow: 1;
+        }
+        .contact-info-item p {
+            margin: 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .contact-info-item a {
+            color: var(--white-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-info-item a:hover {
+            color: var(--primary-color);
+        }
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+            margin-top: 20px; /* Space between title and map if it was there */
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            display: block; /* Remove extra space below iframe */
+        }
+
+        /* Footer */
+        .footer {
+            background: #0c1221;
+            color: #b0b0b0;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .footer .social-links {
+            margin-bottom: 20px;
+        }
+        .footer .social-links a {
+            color: #b0b0b0;
+            margin: 0 15px;
+            font-size: 1.8rem;
+            transition: color 0.3s ease;
+        }
+        .footer .social-links a:hover {
+            color: var(--primary-color);
+        }
+        .footer p {
+            margin-top: 15px;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+        .footer p a {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        .footer p a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Responsive Design */
+        @media(max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.8rem; }
+            .section-title { font-size: 2.5rem; margin-bottom: 60px;}
+
+            .navbar .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px; /* Adjust based on navbar height */
+                gap: 0;
+                flex-direction: column;
+                background-color: var(--white-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px var(--shadow-light);
+                z-index: 999;
+                padding: 20px 0;
+            }
+
+            .navbar .nav-links.active {
+                left: 0;
+            }
+            
+            .navbar .nav-links li {
+                margin: 15px 0;
+            }
+            .navbar .nav-links a {
+                display: block; /* Make links full width */
+                padding: 10px 0;
+                font-size: 1.1rem;
+            }
+            .navbar .nav-links a::after { /* Remove underline animation for mobile */
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .about-ajit-container, 
+            .about-apexza-container, 
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ajit-image-wrapper, .apexza-image {
+                margin-bottom: 40px;
+            }
+            .ajit-image-wrapper img, .apexza-image img {
+                max-width: 400px;
+                margin: auto;
+            }
+            .stats-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            .course-card .btn {
+                margin: 20px auto 20px; /* Adjust button margin for smaller screens */
+            }
+            .map-container iframe {
+                height: 350px;
+            }
+            .contact-info-block {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.6rem; }
+            .section-title { font-size: 2rem; margin-bottom: 50px; }
+            .hero-content p { font-size: 1.1rem; }
+            section { padding: 80px 0; }
+
+            .hero-content h1 { font-size: 3.5rem; }
+            .hero-content p { font-size: 1.1rem; }
+
+            .timeline::before {
+                left: 10px; /* Adjust timeline line position */
+            }
+            .timeline-item::before {
+                left: 0; /* Adjust timeline dot position */
+            }
+            .stats-container {
+                grid-template-columns: 1fr; /* Stack stats vertically */
+            }
+            .course-card-header .course-icon {
+                font-size: 3.5rem;
+            }
+            .course-card-header h3 {
+                font-size: 1.6rem;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media(max-width: 480px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .section-title { font-size: 1.8rem; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .hero-content p { font-size: 1rem; }
+            .btn { padding: 10px 20px; font-size: 1rem; }
+            
+            .navbar .logo { font-size: 1.6rem; }
+            .navbar .logo img { height: 30px; }
+            .hamburger { width: 25px; height: 18px; }
+            .hamburger .bar:nth-child(1) { top: 0; }
+            .hamburger .bar:nth-child(2) { top: 7.5px; }
+            .hamburger .bar:nth-child(3) { top: 15px; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+
+            .expertise-item, .feature-item, .testimonial-card {
+                padding: 25px;
+            }
+            .testimonial-card .quote-icon {
+                font-size: 2.5rem;
+            }
+            .contact-info-item i {
+                font-size: 1.8rem;
+                width: 45px;
+            }
+            .contact-info-item p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="logo">
+                    <img src="https://apexza.org/assets/img/logo.png" alt="Apexza Logo">
+                    Apexza
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#about-ajit">Ajit Jha</a></li>
+                    <li><a href="#about-apexza">Apexza</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Welcome to <span>Apexza Edutech LLP</span></h1>
+                <p>Purnea's No. 1 Computer Training Institute, founded by Ajit Jha, dedicated to empowering students with job-oriented skills for a successful future in the tech industry.</p>
+                <a href="#courses" class="btn">Explore Our Courses</a>
+                <a href="#contact" class="btn btn-secondary" style="margin-left: 15px;">Get in Touch</a>
+            </div>
+        </section>
+
+        <section id="about-ajit">
+            <div class="container">
+                <h2 class="section-title">The Visionary: Ajit Jha</h2>
+                <div class="about-ajit-container">
+                    <div class="ajit-image-wrapper">
+                        <img src="https://apexza.org/assets/img/director.jpg" alt="Ajit Jha, Director of Apexza Edutech">
+                        <p style="margin-top: 15px; font-weight: 600; color: var(--secondary-color);">Ajit Jha - Founder & Director</p>
+                    </div>
+                    <div class="ajit-info">
+                        <h3>Meet Our Chief Mentor</h3>
+                        <span class="tagline">Founder, Director & Chief Mentor at Apexza Edutech LLP</span>
+                        <p class="bio">Ajit Jha is the dynamic force and innovative mind behind Apexza Edutech LLP. A distinguished programmer and a passionate educator, his core vision revolves around equipping students with highly relevant, job-ready skills to thrive in the ever-evolving digital landscape. He firmly believes in nurturing talent and ensuring that no individual is left behind in the race of technological advancements.</p>
+                        <p class="bio">With an inspiring track record of successfully mentoring over <strong>10,000 students</strong>, Ajit Jha leads Apexza by example, fostering an environment of practical learning, continuous innovation, and unwavering commitment to student success. His hands-on approach and deep industry insights make him a pivotal figure in shaping the careers of countless aspiring tech professionals.</p>
+                        
+                        <h4>Ajit Jha's Professional Journey</h4>
+                        <ul class="timeline">
+                            <li class="timeline-item">
+                                <span class="year">2012 - 2015</span>
+                                <h4>Graphic Design & Creative Beginnings</h4>
+                                <p>Embarked on a career in graphic design, mastering industry-standard tools like QuarkXPress, which laid a robust foundation for his future endeavors in digital creation and problem-solving.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="year">2013 - 2017</span>
+                                <h4>Academic Excellence: Bachelor of Computer Applications (BCA)</h4>
+                                <p>Completed his BCA degree with distinction, consistently earning the title of 'College Topper' for three consecutive years, showcasing his exceptional academic prowess and dedication.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="year">2017 - Present</span>
+                                <h4>Pioneering Software Development & Entrepreneurship</h4>
+                                <p>Initiated the development of bespoke websites and custom software solutions for various reputed colleges, a crucial responsibility that he diligently continues to fulfill to this day, reflecting his sustained expertise and trust in the sector.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="year">2018 - 2020</span>
+                                <h4>Advanced Studies: Master of Computer Applications (MCA)</h4>
+                                <p>Further enhanced his knowledge and skills by completing his MCA from Jaipur National University (JNU), thereby deepening his expertise in advanced software architecture and development methodologies.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="year">2022 & 2023</span>
+                                <h4>Recognized Corporate Trainer</h4>
+                                <p>Invited by the prestigious Government Polytechnic, Purnea, for two consecutive years to spearhead and conduct intensive Python internship programs, imparting cutting-edge programming knowledge to future engineers.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="year">2023</span>
+                                <h4>Global Educational Outreach: TheCodexAcademy.com</h4>
+                                <p>Successfully launched TheCodexAcademy.com, an ambitious global platform designed to extend high-quality, accessible computer education to students across the world, embodying his commitment to global empowerment through learning.</p>
+                            </li>
+                        </ul>
+                        
+                        <h4 style="margin-top: 40px; margin-bottom: 25px;">Core Expertise & Technical Skills</h4>
+                        <div class="expertise-grid">
+                            <div class="expertise-item"><i class="fas fa-code"></i><h4>Programming Languages</h4><p>C, C++, Java, Python, Data Structures</p></div>
+                            <div class="expertise-item"><i class="fas fa-globe"></i><h4>Web Development</h4><p>HTML, CSS, JavaScript, PHP, MySQL, Bootstrap</p></div>
+                            <div class="expertise-item"><i class="fas fa-robot"></i><h4>AI Tools & Automation</h4><p>Integrating AI for smarter workflows and efficiency</p></div>
+                            <div class="expertise-item"><i class="fas fa-database"></i><h4>Database Management</h4><p>MySQL, SQL principles, PhpMyAdmin</p></div>
+                            <div class="expertise-item"><i class="fas fa-sitemap"></i><h4>Software Architecture</h4><p>Designing robust and scalable software solutions</p></div>
+                            <div class="expertise-item"><i class="fas fa-mobile-alt"></i><h4>Responsive Design</h4><p>Building websites that work flawlessly on all devices</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-apexza">
+            <div class="container">
+                <h2 class="section-title">About Apexza Edutech LLP</h2>
+                <div class="about-apexza-container">
+                    <div class="apexza-info">
+                        <h3>Purnea's Premier Institute for Digital Excellence</h3>
+                        <p>Apexza Edutech LLP stands as a beacon of advanced computer training in Purnea, Bihar. Our core philosophy is to bridge the significant gap between traditional academic education and the dynamic demands of the modern tech industry. We achieve this by delivering meticulously designed, practical, and hands-on training across a spectrum of cutting-edge technologies and software applications.</p>
+                        <p>At Apexza, we champion the 'learning by doing' methodology. Our thoughtfully crafted curriculum is built around a project-based approach, ensuring that every student actively engages in developing real-world applications. This not only builds a strong portfolio but also instills the confidence and practical acumen required to excel in any professional challenge. We are proud innovators, consistently integrating modern AI-powered workflows and tools into our training, thereby preparing our students for the future of work and ensuring they are at the forefront of technological advancements.</p>
+                        
+                        <h4 style="margin-top: 40px; margin-bottom: 30px; text-align: center;">Our Impact by Numbers</h4>
+                        <div class="stats-container">
+                            <div class="stat-item">
+                                <i class="fas fa-user-graduate"></i>
+                                <h3 class="counter" data-target="11618">0</h3>
+                                <p>Students Empowered</p>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-certificate"></i>
+                                <h3 class="counter" data-target="10658">0</h3>
+                                <p>Certificates Awarded</p>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-briefcase"></i>
+                                <h3 class="counter" data-target="100">0</h3>
+                                <p>% Placement Support</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="apexza-image">
+                        <img src="https://apexza.org/assets/img/about.jpg" alt="Apexza Institute Classroom Environment">
+                        <p style="margin-top: 15px; text-align: center; font-style: italic; color: var(--text-color);">A glimpse into our vibrant learning environment at Apexza.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses">
+            <div class="container">
+                <h2 class="section-title">Our Job-Oriented Programs</h2>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <i class="fas fa-desktop course-icon"></i>
+                            <h3>Advanced Diploma in Computer Applications (ADCA)</h3>
+                        </div>
+                        <div class="course-card-content">
+                            <p>Our flagship <strong>12-month program</strong> designed for holistic computer proficiency, covering everything from fundamental concepts to advanced professional skills required in today's digital world.</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i>Microsoft Office Suite (Word, Excel, PowerPoint, Access)</li>
+                                <li><i class="fas fa-check-circle"></i>Fundamentals of Graphic & Multimedia Design</li>
+                                <li><i class="fas fa-check-circle"></i>Core Programming Languages (C, C++, Python, Java Basics)</li>
+                                <li><i class="fas fa-check-circle"></i>Website Design & Development (HTML, CSS, PHP, MySQL)</li>
+                                <li><i class="fas fa-check-circle"></i>Introduction to Digital Marketing & AI-Powered Tools</li>
+                                <li><i class="fas fa-check-circle"></i>Project Management & Professional Ethics</li>
+                                <li><i class="fas fa-check-circle"></i>Practical Case Studies & Mini Projects</li>
+                                <li><i class="fas fa-check-circle"></i>Interview Preparation & Soft Skills</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="btn">Enroll Now</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <i class="fas fa-file-excel course-icon"></i>
+                            <h3>Microsoft Office Suite Mastery (2024 Edition)</h3>
+                        </div>
+                        <div class="course-card-content">
+                            <p>Master the latest productivity tools and leverage AI-powered features in the cutting-edge Microsoft 365 / Office 2024 suite to enhance your professional efficiency and data handling capabilities.</p>
+                             <ul>
+                                <li><i class="fas fa-check-circle"></i>Microsoft Word: Advanced Document Creation & Formatting</li>
+                                <li><i class="fas fa-check-circle"></i>Microsoft Excel: Complex Data Analysis, Formulas & Visualization</li>
+                                <li><i class="fas fa-check-circle"></i>Microsoft PowerPoint: Designing Impactful & Dynamic Presentations</li>
+                                <li><i class="fas fa-check-circle"></i>Microsoft Access: Efficient Database Management & Queries</li>
+                                <li><i class="fas fa-check-circle"></i>Outlook: Professional Email Management & Calendar Sync</li>
+                                <li><i class="fas fa-check-circle"></i>OneNote: Digital Note-Taking & Organization</li>
+                                <li><i class="fas fa-check-circle"></i>Integration with AI for Smart Features</li>
+                                <li><i class="fas fa-check-circle"></i>Real-world Business Case Studies</li>
+                            </ul>
+                        </div>
+                         <a href="#contact" class="btn">Learn More</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <i class="fas fa-code-branch course-icon"></i>
+                            <h3>Full-Stack Website Design & Development</h3>
+                        </div>
+                        <div class="course-card-content">
+                            <p>A comprehensive program to transform you into a skilled web developer, capable of building dynamic, responsive, and robust websites from concept to deployment, including <strong>two live projects</strong>.</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i><strong>Frontend Mastery:</strong> HTML5, CSS3, JavaScript (ES6+), Bootstrap Framework</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Backend Development:</strong> PHP (Laravel/CodeIgniter intro)</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Database Management:</strong> MySQL with PhpMyAdmin</li>
+                                <li><i class="fas fa-check-circle"></i>Version Control with Git & GitHub</li>
+                                <li><i class="fas fa-check-circle"></i>Responsive Web Design Principles & Practices</li>
+                                <li><i class="fas fa-check-circle"></i>Deployment Strategies & Web Hosting</li>
+                                <li><i class="fas fa-check-circle"></i>Building <strong>Two Live Projects</strong> for Portfolio</li>
+                                <li><i class="fas fa-check-circle"></i>Web Security Best Practices</li>
+                            </ul>
+                        </div>
+                         <a href="#contact" class="btn">Explore Details</a>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-card-header">
+                            <i class="fas fa-keyboard course-icon"></i>
+                            <h3>Basic Computer Concepts & Internet</h3>
+                        </div>
+                        <div class="course-card-content">
+                            <p>An essential program for beginners to build a strong foundation in computer operations, internet usage, and basic digital literacy. Perfect for enhancing daily productivity.</p>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i>Introduction to Computer Hardware & Software</li>
+                                <li><i class="fas fa-check-circle"></i>Operating System Fundamentals (Windows)</li>
+                                <li><i class="fas fa-check-circle"></i>File Management & Organization</li>
+                                <li><i class="fas fa-check-circle"></i>Internet Browsing & Email Communication</li>
+                                <li><i class="fas fa-check-circle"></i>Basic Troubleshooting & Security Awareness</li>
+                                <li><i class="fas fa-check-circle"></i>Digital Etiquette & Online Safety</li>
+                                <li><i class="fas fa-check-circle"></i>Using Search Engines Effectively</li>
+                                <li><i class="fas fa-check-circle"></i>Introduction to Online Productivity Tools</li>
+                            </ul>
+                        </div>
+                         <a href="#contact" class="btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us">
+            <div class="container">
+                <h2 class="section-title">Why Choose Apexza for Your Future?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-sync-alt"></i></div>
+                        <h3>Most Up-to-Date Training</h3>
+                        <p>We ensure you learn on the absolute latest versions of all software and technologies, making you instantly relevant to the industry's current demands.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>100% Practical & Hands-on Approach</h3>
+                        <p>Our emphasis is entirely on 'learning by doing.' You'll work on real-world projects, gaining tangible skills and a strong portfolio from day one.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-brain"></i></div>
+                        <h3>Integration of AI-Powered Workflows</h3>
+                        <p>Stay ahead of the curve by integrating modern Artificial Intelligence tools and techniques into your learning, working smarter and more efficiently.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-user-tie"></i></div>
+                        <h3>Expert Mentorship & Guidance</h3>
+                        <p>Benefit from direct guidance and mentorship from industry experts and experienced educators like Ajit Jha, who bring real-world insights to the classroom.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h3>Dedicated Placement Support</h3>
+                        <p>We don't just train; we help you launch your career. Get comprehensive placement assistance, resume building, and interview preparation.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Proven Track Record of Success</h3>
+                        <p>Join thousands of successful alumni who have built thriving careers after graduating from Apexza, a testament to our quality education.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-title">Our Institute in Pictures</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/1.jpg" alt="Apexza Gallery Image 1">
+                        <div class="overlay-text">Learning Session</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/2.jpg" alt="Apexza Gallery Image 2">
+                        <div class="overlay-text">Interactive Classroom</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/3.jpg" alt="Apexza Gallery Image 3">
+                        <div class="overlay-text">Student Engagement</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/4.jpg" alt="Apexza Gallery Image 4">
+                        <div class="overlay-text">Practical Training</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/5.jpg" alt="Apexza Gallery Image 5">
+                        <div class="overlay-text">Lab Session</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/6.jpg" alt="Apexza Gallery Image 6">
+                        <div class="overlay-text">Director's Speech</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/7.jpg" alt="Apexza Gallery Image 7">
+                        <div class="overlay-text">Certificate Distribution</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://apexza.org/gallery/8.jpg" alt="Apexza Gallery Image 8">
+                        <div class="overlay-text">Success Stories</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Students Say</h2>
+                <div class="testimonials-slider">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"Apexza changed my career path. The practical approach and Ajit Sir's guidance helped me secure a great job. Highly recommended for anyone serious about tech!"</p>
+                        <div class="student-info">
+                            <img src="https://apexza.org/assets/img/testimonials/testimonial-1.jpg" alt="Student 1">
+                            <h4>Rahul Sharma</h4>
+                            <span>Web Developer</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"The MS Office course was incredibly thorough. I learned so many new tricks, especially with AI integration, that boosted my productivity tenfold."</p>
+                        <div class="student-info">
+                            <img src="https://apexza.org/assets/img/testimonials/testimonial-2.jpg" alt="Student 2">
+                            <h4>Priya Singh</h4>
+                            <span>Data Entry Specialist</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <p>"As a beginner, I was intimidated, but Apexza made learning computers fun and easy. Now I'm confident using various software and the internet."</p>
+                        <div class="student-info">
+                            <img src="https://apexza.org/assets/img/testimonials/testimonial-3.jpg" alt="Student 3">
+                            <h4>Amit Kumar</h4>
+                            <span>Student</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Connect With Us</h2>
+                <div class="contact-container">
+                    <div class="contact-info-block">
+                        <h3>Our Location & Contact Details</h3>
+                        <p>We are always eager to assist you. Feel free to reach out to us through any of the following channels for admissions, course inquiries, or any other information.</p>
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p><strong>Address:</strong></p>
+                                <p>Science Classes, Girja Chowk,</p>
+                                <p>Purnia, Bihar 854301, India</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <p><strong>Call Us:</strong></p>
+                                <p><a href="tel:+918083772722">+91 8083772722</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p><strong>Email Us:</strong></p>
+                                <p><a href="mailto:info@apexza.org">info@apexza.org</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <p><strong>Website:</strong></p>
+                                <p><a href="https://apexza.org/" target="_blank">www.apexza.org</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.442886730704!2d87.48161741503713!3d26.15579228348939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ef05f037688467%3A0x6a21345d812ed3b9!2sGirja%20Chowk%2C%20Purnia%2C%20Bihar!5e0!3m2!1sen!2sin!4v1678892186987!5m2!1sen!2sin" 
+                            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/Apexza/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.youtube.com/@ApexzaEdutechLLP" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/apexza_edutech_llp/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>
+                &copy; <span id="year"></span> Apexza Edutech LLP. All Rights Reserved. <br>
+                Crafted with passion based on <a href="https://apexza.org" target="_blank">apexza.org</a> analysis.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navbar Scroll Effect
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Hamburger Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.classList.toggle('no-scroll'); // Optional: prevent body scroll when menu is open
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', (event) => {
+                    // Remove active from all links and add to clicked one
+                    document.querySelectorAll('.nav-links a').forEach(navLink => navLink.classList.remove('active'));
+                    event.target.classList.add('active');
+
+                    // Close mobile menu
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    document.body.classList.remove('no-scroll');
+                });
+            });
+
+            // Smooth scroll for nav links (if not using browser default smooth-scroll)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+
+            // Stats Counter Animation
+            const counters = document.querySelectorAll('.counter');
+            const speed = 250; // The lower the slower
+
+            const animateCounter = (counter) => {
+                const target = +counter.getAttribute('data-target');
+                let current = 0; // Start from 0
+                const increment = target / speed;
+
+                const updateCount = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current).toLocaleString();
+                        requestAnimationFrame(updateCount); // Use requestAnimationFrame for smoother animation
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                updateCount();
+            };
+            
+            // Intersection Observer to start counter when in view
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.7 // Trigger when 70% of the item is visible
+            };
+
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                        animateCounter(entry.target);
+                        entry.target.classList.add('animated'); // Mark as animated
+                        // observer.unobserve(entry.target); // Optional: Stop observing after animation
+                    }
+                });
+            }, observerOptions);
+
+            counters.forEach(counter => {
+                counterObserver.observe(counter);
+            });
+
+
+            // Set current year in footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
